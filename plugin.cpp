@@ -27,7 +27,7 @@ namespace NoMagicSoundsAfterLoading {
             if (a_event->menuName != "Loading Menu") {
                 return BSEventNotifyControl::kContinue;
             }
-            auto holder = ScriptEventSourceHolder::GetSingleton();
+            const auto holder = ScriptEventSourceHolder::GetSingleton();
             if (!holder) {
                 return BSEventNotifyControl::kContinue;
             }
@@ -49,13 +49,13 @@ namespace NoMagicSoundsAfterLoading {
         if (!g_justLoaded) {
             return;
         }
-        auto calendar = Calendar::GetSingleton();
+        const auto calendar = Calendar::GetSingleton();
         if (!calendar) {
             return;
         }
-        auto processTime = calendar->GetCurrentGameTime();
-        auto timescale = calendar->GetTimescale();
-        auto timeElapsed = (processTime - g_loadedTime) * 86400.0f / timescale;
+        const auto processTime = calendar->GetCurrentGameTime();
+        const auto timescale = calendar->GetTimescale();
+        const auto timeElapsed = (processTime - g_loadedTime) * 86400.0f / timescale;
         if (timeElapsed < 0.0f) {
             g_soundCategory->SetStaticVolumeMultiplier(1.0f);
             g_justLoaded = false;
@@ -70,7 +70,7 @@ namespace NoMagicSoundsAfterLoading {
             g_soundCategory->SetStaticVolumeMultiplier(0.0f);
             return;
         }
-        auto fadeInProgress = (timeElapsed - g_fadeInStart) / (g_fadeInEnd - g_fadeInStart);
+        const auto fadeInProgress = (timeElapsed - g_fadeInStart) / (g_fadeInEnd - g_fadeInStart);
         g_soundCategory->SetStaticVolumeMultiplier(fadeInProgress);
     }
 
@@ -92,22 +92,22 @@ namespace NoMagicSoundsAfterLoading {
         if (!g_soundCategory) {
             return;
         }
-        auto soundDescriptorForms = dataHandler->GetFormArray<BGSSoundDescriptorForm>();
-        for (auto& soundDescriptorForm : soundDescriptorForms) {
+        const auto soundDescriptorForms = dataHandler->GetFormArray<BGSSoundDescriptorForm>();
+        for (const auto& soundDescriptorForm : soundDescriptorForms) {
             if (!soundDescriptorForm) {
                 continue;
             }
-            auto editorID = editorID::get_editorID(soundDescriptorForm);
+            const auto editorID = editorID::get_editorID(soundDescriptorForm);
             if (!editorID.starts_with("MAGEnchanted")) {
                 continue;
             }
-            auto soundDescriptor = soundDescriptorForm->soundDescriptor;
+            const auto soundDescriptor = soundDescriptorForm->soundDescriptor;
             if (!soundDescriptor) {
                 continue;
             }
             soundDescriptor->category = g_soundCategory;
         }
-        if (auto holder = UI::GetSingleton()) {
+        if (const auto holder = UI::GetSingleton()) {
             holder->AddEventSink(&g_menuOpenCloseSink);
         }
         Relocation<uintptr_t> vtbl{PlayerCharacter::VTABLE[0]};

@@ -6,7 +6,7 @@ message("Using toolchain file ${CMAKE_TOOLCHAIN_FILE}.")
 ########################################################################################################################
 project(
         NoMagicSoundsAfterLoading
-        VERSION 0.1.0
+        VERSION 0.1.1
         DESCRIPTION "No Magic Sounds After Loading"
         LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 23)
